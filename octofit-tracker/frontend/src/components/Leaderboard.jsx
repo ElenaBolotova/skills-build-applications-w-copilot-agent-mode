@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollection } from '../utils/api';
+import { getApiBaseUrl, normalizeCollection } from '../utils/api';
 
 export default function Leaderboard() {
   const [entries, setEntries] = useState([]);
@@ -11,7 +11,8 @@ export default function Leaderboard() {
 
     const loadLeaderboard = async () => {
       try {
-        const response = await fetch(buildApiUrl('leaderboard'));
+        const endpointPath = '/api/leaderboard/';
+        const response = await fetch(`${getApiBaseUrl()}${endpointPath}`);
         const payload = await response.json();
 
         if (!mounted) {

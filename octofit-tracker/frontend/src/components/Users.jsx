@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollection } from '../utils/api';
+import { getApiBaseUrl, normalizeCollection } from '../utils/api';
 
 export default function Users() {
   const [users, setUsers] = useState([]);
@@ -11,7 +11,8 @@ export default function Users() {
 
     const loadUsers = async () => {
       try {
-        const response = await fetch(buildApiUrl('users'));
+        const endpointPath = '/api/users/';
+        const response = await fetch(`${getApiBaseUrl()}${endpointPath}`);
         const payload = await response.json();
 
         if (!mounted) {

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { buildApiUrl, normalizeCollection } from '../utils/api';
+import { getApiBaseUrl, normalizeCollection } from '../utils/api';
 
 export default function Workouts() {
   const [workouts, setWorkouts] = useState([]);
@@ -11,7 +11,8 @@ export default function Workouts() {
 
     const loadWorkouts = async () => {
       try {
-        const response = await fetch(buildApiUrl('workouts'));
+        const endpointPath = '/api/workouts/';
+        const response = await fetch(`${getApiBaseUrl()}${endpointPath}`);
         const payload = await response.json();
 
         if (!mounted) {
