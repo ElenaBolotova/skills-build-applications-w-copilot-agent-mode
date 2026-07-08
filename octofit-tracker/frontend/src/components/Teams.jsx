@@ -12,7 +12,9 @@ export default function Teams() {
     const loadTeams = async () => {
       try {
         const endpointPath = '/api/teams/';
-        const response = await fetch(`${getApiBaseUrl()}${endpointPath}`);
+        const apiBase = getApiBaseUrl();
+        // Example host pattern for Codespaces: -8000.app.github.dev/api/teams
+        const response = await fetch(`${apiBase}${endpointPath}`);
         const payload = await response.json();
 
         if (!mounted) {

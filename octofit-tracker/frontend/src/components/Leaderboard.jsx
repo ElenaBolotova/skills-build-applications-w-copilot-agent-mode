@@ -12,7 +12,9 @@ export default function Leaderboard() {
     const loadLeaderboard = async () => {
       try {
         const endpointPath = '/api/leaderboard/';
-        const response = await fetch(`${getApiBaseUrl()}${endpointPath}`);
+        const apiBase = getApiBaseUrl();
+        // Example host pattern for Codespaces: -8000.app.github.dev/api/leaderboard
+        const response = await fetch(`${apiBase}${endpointPath}`);
         const payload = await response.json();
 
         if (!mounted) {
